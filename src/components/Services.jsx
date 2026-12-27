@@ -21,7 +21,7 @@ function Page({ service, go, under }) {
       </ul>
       <a className="link" href={wa(service.message)} target="_blank" rel="noopener">{service.book}</a>
       <img className="page-mark" src="/assets/wordmark.webp" width="464" height="246" alt="" />
-      <p className="page-note">Price may vary based on hair length and products</p>
+      <p className="page-note">Prices exclude GST and may vary based on hair length and products</p>
     </div>
   );
 }
