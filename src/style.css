@@ -62,8 +62,8 @@ button{font:inherit}
 .book-menu a:hover,.book-menu a:focus-visible{background:var(--gold);outline:0}
 
 /* Hero: light moves over black satin, the logo's ribbon draws itself */
-.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(20px,3.5vh,40px);min-height:100svh;margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang)) 20px 40px;text-align:center;background:url(assets/satin-black.webp) center/cover;transition:--x .7s var(--out),--y .7s var(--out);animation:light 3.4s var(--out) backwards}
-.hero-light{position:absolute;inset:0;z-index:-2;background:url(assets/satin-gold.webp) center/cover;-webkit-mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000);mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000)}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(20px,3.5vh,40px);min-height:100svh;margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang)) 20px 40px;text-align:center;background:url(/assets/satin-black.webp) center/cover;transition:--x .7s var(--out),--y .7s var(--out);animation:light 3.4s var(--out) backwards}
+.hero-light{position:absolute;inset:0;z-index:-2;background:url(/assets/satin-gold.webp) center/cover;-webkit-mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000);mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 80%,var(--ink)),radial-gradient(closest-side,#0a0a0af0 35%,#0a0a0a00) center/min(1250px,175vw) 120% no-repeat}
 @keyframes light{from{--x:-25%;--y:70%}}
 /* The crest is a solid piece: darker copies stacked behind the face give it thickness. It sways, and leans to the pointer. */
@@ -101,7 +101,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .rating a:hover{text-decoration:underline}
 
 /* Services */
-.services{background:linear-gradient(90deg,var(--ink) 45%,#0a0a0a80),url(assets/satin-black.webp) right/cover;box-shadow:inset 0 90px 60px -30px var(--ink);padding-inline:max(20px,50% - 580px)}
+.services{background:linear-gradient(90deg,var(--ink) 45%,#0a0a0a80),url(/assets/satin-black.webp) right/cover;box-shadow:inset 0 90px 60px -30px var(--ink);padding-inline:max(20px,50% - 580px)}
 .work,.branches{padding-block:clamp(72px,10vw,128px)}
 .tabs{position:relative;display:flex;width:fit-content;max-width:100%;margin:40px 0 28px;padding:5px;border-radius:29px;background:#dcae4726}
 .tabs button{position:relative;height:48px;padding:0 clamp(11px,3.6vw,28px);border:0;border-radius:24px;background:none;color:var(--text);font-weight:700;cursor:pointer;transition:color .25s}
@@ -126,8 +126,8 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 /* The menu: gold-rimmed black cover, cream pages bound on the left */
 .services{overflow-x:clip}
 .services .panel{animation:none}
-.book{position:relative;perspective:1900px;padding:12px 18px 16px 12px;border:1px solid var(--bronze);border-radius:5px 14px 14px 5px;background:url(assets/satin-black.webp) center/cover;box-shadow:inset 0 0 0 3px var(--ink),0 0 0 1px var(--gold),0 26px 50px #000c}
-.page{position:relative;display:flex;flex-direction:column;height:100%;font-size:var(--menu);line-height:1.35;padding:1.35em clamp(22px,3.4vw,44px) 1.4em clamp(30px,4vw,54px);border-radius:2px 8px 8px 2px;color:var(--ink);background:linear-gradient(90deg,#6b430a66,#a16d1b1f 3%,#0000 9%),linear-gradient(115deg,#fffaeaf2,#fbefc8eb 60%,#f3dfa3e0),url(assets/satin-gold.webp) center/cover;box-shadow:2px 1px #f6e7b6,3px 2px #b0904b,5px 3px #f6e7b6,6px 4px #b0904b}
+.book{position:relative;perspective:1900px;padding:12px 18px 16px 12px;border:1px solid var(--bronze);border-radius:5px 14px 14px 5px;background:url(/assets/satin-black.webp) center/cover;box-shadow:inset 0 0 0 3px var(--ink),0 0 0 1px var(--gold),0 26px 50px #000c}
+.page{position:relative;display:flex;flex-direction:column;height:100%;font-size:var(--menu);line-height:1.35;padding:1.35em clamp(22px,3.4vw,44px) 1.4em clamp(30px,4vw,54px);border-radius:2px 8px 8px 2px;color:var(--ink);background:linear-gradient(90deg,#6b430a66,#a16d1b1f 3%,#0000 9%),linear-gradient(115deg,#fffaeaf2,#fbefc8eb 60%,#f3dfa3e0),url(/assets/satin-gold.webp) center/cover;box-shadow:2px 1px #f6e7b6,3px 2px #b0904b,5px 3px #f6e7b6,6px 4px #b0904b}
 .page::before{content:"";position:absolute;inset:.6em .6em .6em 1.3em;border:1px solid #a16d1b8c;outline:1px solid #a16d1b52;outline-offset:-5px;pointer-events:none}
 .page h3{font-size:1.75em}
 .page .prices{margin-bottom:.6em}
@@ -157,7 +157,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 
 /* Bridal: the gold side of the same satin */
 /* The whole section, procession included, fits one screen below the header; the night sky takes the height left over */
-.bridal{display:flex;flex-direction:column;min-height:calc(100svh - var(--top));padding-top:calc(var(--hang) + clamp(0px,3svh - 20px,14px));color:var(--ink);background:linear-gradient(100deg,#f6dc8ff2,#e9c263e0 55%,#dcae47b0),url(assets/satin-gold.webp) center/cover}
+.bridal{display:flex;flex-direction:column;min-height:calc(100svh - var(--top));padding-top:calc(var(--hang) + clamp(0px,3svh - 20px,14px));color:var(--ink);background:linear-gradient(100deg,#f6dc8ff2,#e9c263e0 55%,#dcae47b0),url(/assets/satin-gold.webp) center/cover}
 /* Dusk falls at the foot of the section and the wedding procession crosses under fireworks */
 .parade{position:relative;flex:1;min-height:160px;overflow:hidden;background:linear-gradient(#0000,#7d1226b8 17%,#2a0a1a 36%,#12060f 86%,#1d0f10 86.5%,#0a0a0a)}
 .parade canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -217,7 +217,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .mirrors a:is(:hover,:focus-visible) .glass::after{transform:translateX(60%)}
 
 /* Gallery page: one framed window per piece of work */
-.gallery{margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang) + 14px) max(20px,50% - 580px) clamp(72px,9vw,120px);background:linear-gradient(#0a0a0a99,var(--ink) 620px),url(assets/satin-black.webp) top/100% 620px no-repeat}
+.gallery{margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang) + 14px) max(20px,50% - 580px) clamp(72px,9vw,120px);background:linear-gradient(#0a0a0a99,var(--ink) 620px),url(/assets/satin-black.webp) top/100% 620px no-repeat}
 .gallery h1{font-size:clamp(2.25rem,1.5rem + 3vw,4rem);line-height:1.1}
 .gallery h2{font-size:clamp(1.625rem,1.3rem + 1.2vw,2.25rem)}
 .gallery .tabs{margin:28px 0 44px}
@@ -248,7 +248,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .piece-bar svg{width:26px;height:26px}
 
 /* Brands: logos keep their own colours; multiply drops their white grounds into the pale gold */
-.brands{padding-block:clamp(56px,7vw,88px);color:var(--ink);background:linear-gradient(100deg,#fff6d6f5,#fbe8a4eb 60%,#f0d17ed9),url(assets/satin-gold.webp) center/cover}
+.brands{padding-block:clamp(56px,7vw,88px);color:var(--ink);background:linear-gradient(100deg,#fff6d6f5,#fbe8a4eb 60%,#f0d17ed9),url(/assets/satin-gold.webp) center/cover}
 .brands h2{color:inherit}
 /* Two belts of solid plaques. script.js repeats each row --n times, and sliding by one repeat makes the loop seamless. */
 .brands{overflow-x:clip}
@@ -305,7 +305,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .plate .pin path{fill:#3d2606}
 address{font-style:normal;max-width:38ch}
 
-footer{padding:52px 0;background:linear-gradient(#0a0a0a,#0a0a0a99),url(assets/satin-black.webp) center/cover}
+footer{padding:52px 0;background:linear-gradient(#0a0a0a,#0a0a0a99),url(/assets/satin-black.webp) center/cover}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px}
 footer img{width:150px}
 .social{display:flex;gap:24px;margin-left:auto}
