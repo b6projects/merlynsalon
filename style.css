@@ -1,0 +1,390 @@
+/* Colours are sampled from the logo: ink ground, and the four stops of its gold. */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:74%}
+@property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --y{syntax:'<percentage>';inherits:true;initial-value:38%}
+:root{
+  --ink:#0a0a0a;
+  --bronze:#a16d1b;
+  --gold:#dcae47;
+  --pale:#fbe8a4;
+  --shine:#fef0b8;
+  --text:#ece3cd;
+  --line:#dcae4740;
+  --foil:linear-gradient(105deg,var(--gold),var(--shine) 45%,var(--gold) 80%,#c8932f);
+  --out:cubic-bezier(.22,1,.36,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+}
+*{box-sizing:border-box;margin:0}
+/* --top: the header's own height; --hang: how far its waves reach below that */
+:root{--top:65px;--hang:52px;--wave:1000px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top)}
+body{background:var(--ink);color:var(--text);font:400 1.1875rem/1.55 'Alegreya Sans',sans-serif;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(2rem,1.3rem + 2.8vw,3.5rem);line-height:1.12;color:var(--pale)}
+h3{font-size:1.625rem;line-height:1.2}
+a{color:inherit}
+img,svg{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none;padding:0}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--shine);outline-offset:4px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.lead{max-width:58ch;margin-top:1rem}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;padding:10px 16px;background:var(--shine);color:var(--ink)}
+.skip:focus{top:12px}
+
+.btn{display:inline-block;padding:15px 32px 16px;border:0;border-radius:40px;background:var(--foil);color:var(--ink);font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer}
+.btn-small{padding:9px 24px 10px}
+.btn-ink{background:var(--ink);color:var(--shine)}
+.link{color:var(--pale);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.3em;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 32px;height:var(--top);padding:0 max(20px,50% - 580px) 6px}
+/* Three layers of dark glass cut like loose waves of hair; script.js slides each one right as the page scrolls down.
+   The blur sits on a pseudo-element because backdrop-filter on the header itself would trap the phone's fixed bottom
+   bar inside it. It fades out where the waves begin, so it never needs redrawing to their moving edge. */
+.waves{position:absolute;inset:0 0 auto;z-index:-1;height:calc(var(--top) + var(--hang));overflow:hidden;pointer-events:none}
+.waves::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4);-webkit-mask:linear-gradient(#000 48%,#0000 78%);mask:linear-gradient(#000 48%,#0000 78%)}
+.waves i{--tile:calc(var(--wave)*1.3);position:absolute;inset:0 auto 0 calc(var(--tile)*-1);width:calc(100% + var(--tile));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 130' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23120d04' stop-opacity='.6'/%3E%3Cstop offset='.42' stop-color='%232a1d07' stop-opacity='.55'/%3E%3Cstop offset='.74' stop-color='%238f6519' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ecc25c' stop-opacity='.88'/%3E%3C/linearGradient%3E%3Cpath fill='url%28%23g%29' d='M0 104C90 88 190 124 340 124C520 124 620 84 800 78C930 74 1020 136 1200 104V0H0Z'/%3E%3C/svg%3E") 0 0/var(--tile) 100% repeat-x;will-change:transform}
+.waves i:nth-child(2){--tile:calc(var(--wave)*1.17);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 130' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23120d04' stop-opacity='.6'/%3E%3Cstop offset='.42' stop-color='%232a1d07' stop-opacity='.55'/%3E%3Cstop offset='.74' stop-color='%238f6519' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ecc25c' stop-opacity='.88'/%3E%3C/linearGradient%3E%3Cpath fill='url%28%23g%29' d='M0 88C100 72 170 100 310 104C480 108 600 80 760 70C920 60 1040 113.6 1200 88V0H0Z'/%3E%3C/svg%3E")}
+.waves i:nth-child(3){--tile:calc(var(--wave)*1.42);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 130' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23120d04' stop-opacity='.6'/%3E%3Cstop offset='.42' stop-color='%232a1d07' stop-opacity='.55'/%3E%3Cstop offset='.74' stop-color='%238f6519' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ecc25c' stop-opacity='.88'/%3E%3C/linearGradient%3E%3Cpath fill='url%28%23g%29' d='M0 70C90 62 150 78 280 86C430 95 570 66 740 60C900 54 1050 83 1200 70V0H0Z'/%3E%3C/svg%3E")}
+.top-logo{margin-right:auto}
+.top-logo img{width:94px;filter:drop-shadow(0 1px 3px #000c)}
+.top nav{display:flex;gap:28px}
+.top nav a{padding:8px 0;text-decoration:none;text-shadow:0 1px 4px #000b}
+.top nav a:is(:hover,[aria-current]){color:var(--shine)}
+.top svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Book menu: grows out of its button */
+.book-menu{position:fixed;left:0;top:0;z-index:6;width:240px;padding:7px;border-radius:18px;background:var(--pale);color:var(--ink);box-shadow:0 14px 40px #000a;opacity:0;visibility:hidden;transform:scale(.3);transition:transform .16s ease-in,opacity .14s,visibility 0s .16s}
+.book-menu.open{opacity:1;visibility:visible;transform:none;transition:transform .42s var(--spring),opacity .12s}
+.book-menu a{display:block;padding:10px 14px;border-radius:12px;font-weight:700;text-decoration:none}
+.book-menu a:hover,.book-menu a:focus-visible{background:var(--gold);outline:0}
+
+/* Hero: light moves over black satin, the logo's ribbon draws itself */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(20px,3.5vh,40px);min-height:100svh;margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang)) 20px 40px;text-align:center;background:url(assets/satin-black.webp) center/cover;transition:--x .7s var(--out),--y .7s var(--out);animation:light 3.4s var(--out) backwards}
+.hero-light{position:absolute;inset:0;z-index:-2;background:url(assets/satin-gold.webp) center/cover;-webkit-mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000);mask-image:radial-gradient(circle 440px at var(--x) var(--y),#000b,#0005 45%,#0000)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 80%,var(--ink)),radial-gradient(closest-side,#0a0a0af0 35%,#0a0a0a00) center/min(1250px,175vw) 120% no-repeat}
+@keyframes light{from{--x:-25%;--y:70%}}
+/* The crest is a solid piece: darker copies stacked behind the face give it thickness. It sways, and leans to the pointer. */
+.crest{position:relative;width:clamp(300px,(100svh - 440px)*1.9,min(800px,100%));transform-style:preserve-3d;transform:perspective(1000px) rotateY(calc(var(--lean-x,0)*16deg)) rotateX(calc(10deg - var(--lean-y,0)*12deg));transition:transform .5s var(--out)}
+.crest-body{position:relative;transform-style:preserve-3d;animation:sway 9s ease-in-out infinite alternate}
+.crest-body>*{display:block;width:100%}
+/* The small tagline stays flat, so it stays readable */
+.crest-body img{position:absolute;inset:0;height:100%;clip-path:polygon(0 0,100% 0,100% 100%,76.6% 100%,76.6% 84%,23.4% 84%,23.4% 100%,0 100%);filter:brightness(.4) saturate(1.2);animation:appear 1.2s 2.2s backwards}
+.crest-body .stars{position:absolute;inset:0;overflow:visible;transform:translateZ(14px)}
+@keyframes sway{from{transform:rotateY(-17deg)}to{transform:rotateY(17deg)}}
+.star{fill:#fffbe6;animation:twinkle 3.6s ease-in-out infinite backwards}
+@keyframes twinkle{0%,62%,100%{transform:scale(0) rotate(-40deg);opacity:0}28%{transform:scale(1) rotate(0);opacity:1}40%{transform:scale(.7) rotate(12deg);opacity:.8}}
+.strand{fill:none;stroke:#fff;stroke-width:44;stroke-dasharray:1 1;animation:draw 2.6s cubic-bezier(.5,.05,.2,1) backwards}
+.wipe{animation:wipe 1.5s .9s cubic-bezier(.4,0,.3,1) backwards}
+.tag{animation:appear .9s 2s backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes wipe{from{transform:translateX(-1400px)}}
+@keyframes appear{from{opacity:0}}
+h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(--shine)}
+.hero h1 span{display:block}
+/* "Since 2013" is an engraved line in the crest's own capitals: a fine double rule and a small diamond on each side */
+.hero h1 .since{display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:.8em;margin-bottom:.5em;font:500 .8em/1.3 Cinzel,Marcellus,serif;letter-spacing:.08em;color:var(--gold)}
+.since::before,.since::after{content:"";width:4.6em;height:9px;background:linear-gradient(90deg,#0000,var(--gold)) 0 3px/calc(100% - 13px) 1px no-repeat,linear-gradient(90deg,#0000,var(--gold)) 0 5px/calc(100% - 13px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 9 9\'%3E%3Cpath fill=\'%23dcae47\' d=\'M4.5 0 9 4.5 4.5 9 0 4.5Z\'/%3E%3C/svg%3E") 100% 0/9px 9px no-repeat}
+.since::after{scale:-1 1}
+.hero h1 .love{color:var(--text);font-size:.86em}
+.hero-text{display:grid;justify-items:center;gap:clamp(16px,2.8svh,26px)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 32px}
+.magnet{display:inline-block}
+.magnet .btn,.magnet .btn span{display:block;transition:transform .7s var(--spring)}
+.pull .btn,.pull .btn span{transition-duration:.12s;transition-timing-function:linear}
+.rating a{text-decoration:none}
+.typed .rest{opacity:0}
+.typed .caret{display:inline-block;width:2px;height:1.05em;margin-right:-2px;vertical-align:-.16em;background:var(--gold);animation:blink .9s steps(2) infinite}
+@keyframes blink{to{opacity:0}}
+.rating a:hover{text-decoration:underline}
+
+/* Services */
+.services{background:linear-gradient(90deg,var(--ink) 45%,#0a0a0a80),url(assets/satin-black.webp) right/cover;box-shadow:inset 0 90px 60px -30px var(--ink);padding-inline:max(20px,50% - 580px)}
+.work,.branches{padding-block:clamp(72px,10vw,128px)}
+.tabs{position:relative;display:flex;width:fit-content;max-width:100%;margin:40px 0 28px;padding:5px;border-radius:29px;background:#dcae4726}
+.tabs button{position:relative;height:48px;padding:0 clamp(11px,3.6vw,28px);border:0;border-radius:24px;background:none;color:var(--text);font-weight:700;cursor:pointer;transition:color .25s}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.pill{position:absolute;top:5px;left:0;height:48px;border-radius:24px;background:var(--foil);transition:transform .45s var(--out),width .45s var(--out)}
+.panel{animation:appear .35s}
+.panel[hidden]{display:none}
+/* The whole section fits one screen below the header; the menu's type scales with the height left for it */
+.services{--head:var(--top);--menu:clamp(13px,min((100svh - var(--head) - 228px)/27.5,2.2vw),22px);display:grid;grid-template:auto auto minmax(0,1fr)/1fr auto;gap:0 32px;height:calc(100svh - var(--head));min-height:560px;max-height:900px;padding-block:var(--hang) 12px}
+.services>*{grid-column:1/-1}
+.services h2{grid-area:1/1;font-size:clamp(1.75rem,1.2rem + 1.8vw,2.75rem)}
+.services .lead{grid-area:2/1;margin-top:2px}
+.services .tabs{grid-area:1/2/3;align-self:center;margin:0}
+.services .panel:not([hidden]){display:grid;grid-template:minmax(0,1fr)/1.25fr 1fr;gap:clamp(28px,6vw,88px);min-height:0;margin-block:12px 10px;perspective:1100px}
+/* A backlit mirror: swings round when its tab is picked, then tilts with the pointer (--mx, --my run -1 to 1) */
+.services .glass{margin:0;height:100%;max-width:100%;justify-self:center;box-shadow:0 0 36px 5px #f6cf7a66,0 0 120px 24px #dcae4740;transform:rotateY(calc(var(--mx,0)*-14deg)) rotateX(calc(var(--my,0)*8deg));transition:transform .3s var(--out),box-shadow .4s;animation:swing 1.7s ease-in-out}
+.services .glass.tilt{box-shadow:0 0 46px 9px #fbdc93a6,0 0 140px 34px #dcae4759}
+.services .glass img{transform:scale(1.1) translate(calc(var(--mx,0)*4%),calc(var(--my,0)*3%));transition:transform .3s var(--out)}
+.services .glass::after{opacity:0;transform:translateX(calc(var(--mx,0)*-40%));transition:transform .3s var(--out),opacity .3s}
+.services .glass.tilt::after{opacity:1}
+@keyframes swing{from{rotate:y -100deg;box-shadow:0 0 90px 30px #fef0b8cc,0 0 200px 60px #dcae4799}50%{rotate:y 20deg}76%{rotate:y -8deg}to{rotate:y 0deg}}
+/* The menu: gold-rimmed black cover, cream pages bound on the left */
+.services{overflow-x:clip}
+.services .panel{animation:none}
+.book{position:relative;perspective:1900px;padding:12px 18px 16px 12px;border:1px solid var(--bronze);border-radius:5px 14px 14px 5px;background:url(assets/satin-black.webp) center/cover;box-shadow:inset 0 0 0 3px var(--ink),0 0 0 1px var(--gold),0 26px 50px #000c}
+.page{position:relative;display:flex;flex-direction:column;height:100%;font-size:var(--menu);line-height:1.35;padding:1.35em clamp(22px,3.4vw,44px) 1.4em clamp(30px,4vw,54px);border-radius:2px 8px 8px 2px;color:var(--ink);background:linear-gradient(90deg,#6b430a66,#a16d1b1f 3%,#0000 9%),linear-gradient(115deg,#fffaeaf2,#fbefc8eb 60%,#f3dfa3e0),url(assets/satin-gold.webp) center/cover;box-shadow:2px 1px #f6e7b6,3px 2px #b0904b,5px 3px #f6e7b6,6px 4px #b0904b}
+.page::before{content:"";position:absolute;inset:.6em .6em .6em 1.3em;border:1px solid #a16d1b8c;outline:1px solid #a16d1b52;outline-offset:-5px;pointer-events:none}
+.page h3{font-size:1.75em}
+.page .prices{margin-bottom:.6em}
+.page .prices li{align-items:baseline;gap:8px;padding:.24em 0;background:none}
+.page .prices li::after{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted #a16d1b99}
+.page .prices span:last-child{order:2;color:#6b430a}
+.page .link{align-self:center;color:var(--ink)}
+.page-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:.15em}
+.page-note{margin-top:auto;font-size:.9em;text-align:center;color:#6b430a}
+.page-mark{align-self:center;margin-top:auto;width:4.6em;filter:brightness(.62) saturate(1.2)}
+.page-head button{white-space:nowrap;min-height:28px;padding:0 4px;border:0;background:none;color:#6b430a;font-weight:700;cursor:pointer;justify-self:start}
+.page-head button:hover{text-decoration:underline;text-underline-offset:.3em}
+.page :focus-visible{outline-color:var(--ink)}
+.page-head .page-next{justify-self:end;padding-right:22px}
+/* Dog-ear: lifts when the page is about to be turned */
+.page:has(.page-next)::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;border-radius:0 0 0 8px;background:linear-gradient(45deg,#fffaea,#dcae47 48%,var(--ink) 50%);box-shadow:-3px 3px 7px #6b430a59;transition:width .35s var(--out),height .35s var(--out);pointer-events:none}
+.page:has(.page-next:is(:hover,:focus-visible))::after{width:62px;height:62px}
+/* A turning leaf has a printed front and a plain back */
+.book>.under,.leaf{position:absolute;inset:12px 18px 16px 12px}
+.leaf{transform-style:preserve-3d;transform-origin:0 50%}
+.leaf>.page{position:absolute;inset:0;backface-visibility:hidden}
+.leaf>.page.blank{transform:rotateY(180deg);background:linear-gradient(270deg,#6b430a80,#0000 14%),linear-gradient(115deg,#f6e7b6,#e9d192)}
+.under *,.leaf *{animation:none!important}
+.prices{margin-bottom:28px}
+.prices li{display:flex;justify-content:space-between;gap:24px;padding:13px 0;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat}
+.prices span:last-child{color:var(--pale);font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums lining-nums}
+
+/* Bridal: the gold side of the same satin */
+/* The whole section, procession included, fits one screen below the header; the night sky takes the height left over */
+.bridal{display:flex;flex-direction:column;min-height:calc(100svh - var(--top));padding-top:calc(var(--hang) + clamp(0px,3svh - 20px,14px));color:var(--ink);background:linear-gradient(100deg,#f6dc8ff2,#e9c263e0 55%,#dcae47b0),url(assets/satin-gold.webp) center/cover}
+/* Dusk falls at the foot of the section and the wedding procession crosses under fireworks */
+.parade{position:relative;flex:1;min-height:160px;overflow:hidden;background:linear-gradient(#0000,#7d1226b8 17%,#2a0a1a 36%,#12060f 86%,#1d0f10 86.5%,#0a0a0a)}
+.parade canvas{position:absolute;inset:0;width:100%;height:100%}
+.parade img{position:absolute;left:0;bottom:7%;width:auto;max-width:none;height:clamp(124px,min(17vw,23svh),236px);animation:cross 42s -13s linear infinite}
+.parade.away img{animation-play-state:paused}
+@keyframes cross{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+.bridal .wrap{display:grid;grid-template-columns:1fr auto;column-gap:32px}
+.bridal .wrap>*{grid-column:1/-1}
+.bridal h2{grid-area:1/1;color:inherit;font-size:clamp(1.625rem,min(3.4vw,5.2svh),2.75rem)}
+.bridal .lead{grid-area:2/1;max-width:none;margin-top:4px}
+.bridal .magnet{grid-area:1/2/3;align-self:center}
+.bridal :focus-visible{outline-color:var(--ink)}
+.mala{display:block;width:calc(100% + 40px);height:clamp(104px,24svh,236px);margin:clamp(8px,1.8svh,20px) -20px 0}
+.btn-orbit{border:3px solid #0000;background:linear-gradient(var(--ink),var(--ink)) padding-box,conic-gradient(from var(--turn),var(--ink) 55%,var(--bronze) 70%,var(--shine) 88%,#fff 94%,var(--ink)) border-box;animation:turn 3.2s linear infinite}
+@keyframes turn{to{--turn:360deg}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0 0}
+.steps li{padding-right:32px;line-height:1.4}
+.steps h3{margin-bottom:4px}
+
+/* Sections build as they scroll into view. Browsers without scroll timelines just show them. */
+@supports(animation-timeline:view()){
+  main section:not(.hero) :is(h2,.lead,.steps li,article){animation:rise linear backwards}
+  .prices li{animation:row linear backwards}
+  .services .glass,.mirrors li{animation:unveil linear backwards}
+  .services .glass img{animation:settle linear both}
+  main section:not(.hero) :is(h2,.lead,.steps li,article),.prices li,.services .glass,.mirrors li{animation-timeline:view();animation-range:entry 0% cover 28%}
+  .services .glass{animation:unveil linear backwards,swing 1.7s ease-in-out;animation-timeline:view(),auto;animation-range:entry 0% entry 100%,normal}
+  main section:is(.services,.bridal):not(.hero) :is(h2,.lead,.prices li,.steps li){animation-range:entry 0% entry 100%}
+  .services .glass img{animation-timeline:view();animation-range:cover 0% cover 100%}
+  :is(.mirrors,.steps) li:nth-child(even),article:nth-child(even){animation-range:entry 20% cover 34%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(56px)}}
+@keyframes row{from{opacity:0;transform:translateX(-16px)}}
+@keyframes unveil{from{opacity:0;clip-path:inset(70% -200px -200px);transform:translateY(40px)}to{clip-path:inset(-200px)}}
+@keyframes settle{from{scale:1.22}to{scale:1}}
+
+/* Work: the salon's arched mirrors, swept by a spotlight from each top corner */
+.work{position:relative;overflow:clip;padding-inline:max(20px,50% - 580px)}
+.work>:not(.lights,.mirrors){position:relative;z-index:2}
+.lights{--near:-8deg;--far:-70deg;--rod:linear-gradient(90deg,#6b430a,var(--shine),#6b430a);background:var(--rod) 22px 0/4px calc(var(--hang) + 14px) no-repeat,var(--rod) calc(100% - 22px) 0/4px calc(var(--hang) + 14px) no-repeat;position:absolute;inset:0 max(6px,50% - 640px);z-index:1;pointer-events:none}
+.lights i{position:absolute;top:var(--hang);left:0;width:48px;height:66px;transform-origin:50% 0;transform:rotate(-40deg);animation:sweep 7s ease-in-out infinite alternate}
+.lights i+i{--near:8deg;--far:70deg;left:auto;right:0;transform:rotate(40deg)}
+.lights i::before{content:"";position:absolute;left:50%;top:52px;width:800px;height:1700px;margin-left:-400px;background:conic-gradient(from 167deg at 50% -40px,#0000,#ffedb066 7deg,#fff6d68c 13deg,#ffedb066 19deg,#0000 26deg);-webkit-mask:radial-gradient(circle at 50% 0,#000,#000c 700px,#0009 1150px,#0000 1650px);mask:radial-gradient(circle at 50% 0,#000,#000c 700px,#0009 1150px,#0000 1650px)}
+.lights svg{position:relative;filter:drop-shadow(0 4px 14px #ffe9a8aa)}
+@keyframes sweep{from{transform:rotate(var(--near))}to{transform:rotate(var(--far))}}
+.insta{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--pale);text-decoration:none}
+.insta span{text-decoration:underline 1px var(--gold);text-underline-offset:.3em}
+.insta:hover span{text-decoration-thickness:2px}
+.insta svg{width:34px;height:34px;animation:spin 15s ease-in-out infinite}
+@keyframes spin{16%,100%{transform:rotate(720deg)}}
+.mirrors{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.4vw,32px);margin:40px 0}
+.mirrors a{display:block;text-align:center;text-decoration:none;font:400 1.375rem/1.3 Marcellus,serif;color:var(--pale)}
+.glass{position:relative;display:block;aspect-ratio:3/4;margin-bottom:18px;overflow:hidden;border:7px solid #0000;border-radius:50vw 50vw 14px 14px;background:linear-gradient(var(--ink),var(--ink)) padding-box,linear-gradient(160deg,var(--gold),var(--shine) 30%,var(--gold) 55%,var(--bronze)) border-box}
+.glass img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}
+.glass::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(115deg,#0000 42%,#fff6 50%,#0000 58%);transform:translateX(-60%);transition:transform .9s var(--out)}
+.mirrors a:is(:hover,:focus-visible) .glass img{transform:scale(1.05)}
+.mirrors a:is(:hover,:focus-visible) .glass::after{transform:translateX(60%)}
+
+/* Gallery page: one framed window per piece of work */
+.gallery{margin-top:calc(var(--top)*-1);padding:calc(var(--top) + var(--hang) + 14px) max(20px,50% - 580px) clamp(72px,9vw,120px);background:linear-gradient(#0a0a0a99,var(--ink) 620px),url(assets/satin-black.webp) top/100% 620px no-repeat}
+.gallery h1{font-size:clamp(2.25rem,1.5rem + 3vw,4rem);line-height:1.1}
+.gallery h2{font-size:clamp(1.625rem,1.3rem + 1.2vw,2.25rem)}
+.gallery .tabs{margin:28px 0 44px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:52px 44px;margin:36px 0 60px}
+/* Modern mirror: slim gold edge, a strip of light set into the glass, and a halo on the wall behind */
+.piece{position:relative;padding:3px;border-radius:26px;background:linear-gradient(160deg,var(--gold),var(--shine) 30%,var(--gold) 55%,var(--bronze));box-shadow:0 0 30px 4px #f6cf7a5c,0 0 90px 14px #dcae4738;transform:perspective(900px) rotateY(calc(var(--mx,0)*-13deg)) rotateX(calc(var(--my,0)*7deg));transition:transform .3s var(--out),box-shadow .4s}
+.piece.tilt{z-index:1;box-shadow:0 0 42px 9px #fbdc93a6,0 0 120px 26px #dcae4759}
+.piece::after{content:"";position:absolute;inset:var(--strip,13px);border:2px solid #fffaea;border-radius:16px;box-shadow:0 0 9px 1px #ffe9ae,0 0 22px 3px #ffd77a80,inset 0 0 9px 1px #ffe9ae,inset 0 0 22px 3px #ffd77a66;pointer-events:none}
+.piece.playing{transform:none}
+.piece.playing::after,.playing .screen::after{display:none}
+.screen img{transform:scale(1.1) translate(calc(var(--mx,0)*4%),calc(var(--my,0)*3%));transition:transform .3s var(--out)}
+.screen::after{content:"";position:absolute;inset:-10% -60%;background:linear-gradient(115deg,#0000 38%,#fff2 44%,#fff5 50%,#0000 56%);transform:translateX(calc(var(--mx,0)*-38%));opacity:.45;transition:transform .3s var(--out),opacity .3s;pointer-events:none}
+.tilt .screen::after{opacity:1}
+.screen{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:23px 23px 0 0;background:var(--ink)}
+.screen :is(img,iframe){width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+.play::before{content:"";position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--foil);transition:transform .7s var(--spring)}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:28px;translate:3px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover::before{transform:scale(1.12)}
+.play:focus-visible{outline-offset:-6px}
+.play.loading::before{animation:breathe 1s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(.86)}}
+.screen iframe{position:absolute;left:0;top:0;width:340px;height:605px;transform-origin:0 0;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.screen iframe.ready{opacity:1;pointer-events:auto}
+.piece-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:2px 20px 14px 28px;border-radius:0 0 23px 23px;background:var(--ink);line-height:1.25}
+.piece-bar a{flex:none;display:grid;place-items:center;width:44px;height:44px;color:var(--gold)}
+.piece-bar a:hover{color:var(--shine)}
+.piece-bar svg{width:26px;height:26px}
+
+/* Brands: logos keep their own colours; multiply drops their white grounds into the pale gold */
+.brands{padding-block:clamp(56px,7vw,88px);color:var(--ink);background:linear-gradient(100deg,#fff6d6f5,#fbe8a4eb 60%,#f0d17ed9),url(assets/satin-gold.webp) center/cover}
+.brands h2{color:inherit}
+/* Two belts of solid plaques. script.js repeats each row --n times, and sliding by one repeat makes the loop seamless. */
+.brands{overflow-x:clip}
+.brand-row{--w:236px;--h:132px;--d:30px;display:flex;width:max-content;margin-top:36px;animation:belt 38s linear infinite}
+.brand-row:first-of-type{animation-direction:reverse}
+.brand-row:hover,.brands.away :is(.brand-row,.plaque){animation-play-state:paused}
+@keyframes belt{to{transform:translateX(calc(-100%/var(--n,1)))}}
+.brand-row li{position:relative;padding:0 30px 30px;perspective:850px}
+.brand-row li::after{content:"";position:absolute;inset:auto 34px 0;height:22px;background:radial-gradient(closest-side,#4a2f0499,#0000)}
+/* Each plaque is a box: white face, gold edges left, right and on top */
+.plaque{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;animation:show-sides 7s ease-in-out infinite alternate}
+.brand-row li:nth-child(even) .plaque{animation-delay:-4.6s}
+.brand-row li:nth-child(3n) .plaque{animation-delay:-9s}
+@keyframes show-sides{from{transform:rotateX(-13deg) rotateY(-36deg)}to{transform:rotateX(-13deg) rotateY(36deg)}}
+.plaque span{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:center;padding:16px 20px;border:4px solid;border-image:linear-gradient(135deg,var(--shine),var(--gold) 40%,var(--bronze)) 1;background:linear-gradient(120deg,#fff 60%,#f3ecd9);background-clip:padding-box;font:400 2rem/1 Marcellus,serif;transform:translateZ(calc(var(--d)/2))}
+.plaque img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.plaque::before,.plaque::after{content:"";position:absolute;top:0;left:calc(50% - var(--d)/2);width:var(--d);height:100%;background:linear-gradient(#f3cf73,#a8741d 55%,#d9a640)}
+.plaque::before{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.plaque::after{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.plaque i{position:absolute;left:0;top:calc(50% - var(--d)/2);width:100%;height:var(--d);background:linear-gradient(90deg,#d9a640,#fff0bd 45%,#dcae47);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+
+/* Branches: gold wordmarks with real thickness tumble behind the details */
+.branches{position:relative;isolation:isolate;padding-inline:max(20px,50% - 580px)}
+.find{display:inline-flex;align-items:center;gap:10px;color:var(--pale);text-decoration:none}
+.find span{text-decoration:underline 1px var(--gold);text-underline-offset:.3em}
+.find:hover span{text-decoration-thickness:2px}
+.find svg{width:34px;height:34px;overflow:visible}
+.seek{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+.seek g{animation:seek 3s ease-in-out infinite}
+@keyframes seek{0%,100%{transform:none}25%{transform:translate(5px,-3px) rotate(8deg)}50%{transform:translate(1px,4px)}75%{transform:translate(-4px,-1px) rotate(-8deg)}}
+.pin path{fill:var(--gold);fill-rule:evenodd;transform-origin:16px 27px;animation:drop 2.4s infinite}
+.pin ellipse{fill:none;stroke:var(--gold);stroke-width:1.5;transform-origin:16px 28px;animation:ripple 2.4s infinite}
+@keyframes drop{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}30%{transform:translateY(-10px);animation-timing-function:cubic-bezier(.6,0,.9,.4)}50%{transform:scale(1.14,.84)}62%{transform:scale(.95,1.06)}72%{transform:none}}
+@keyframes ripple{0%,48%{transform:scale(.3);opacity:0}52%{opacity:1}100%{transform:scale(1.7);opacity:0}}
+/* Each branch is an engraved brass name board, screwed to a black backing board on the wall */
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(28px,5vw,64px);margin-top:44px}
+.branch-grid article{padding:14px;border-radius:10px;background:linear-gradient(150deg,#3a3227,#0d0b08 30%,#17130d);box-shadow:inset 0 0 0 1px #dcae4759,inset 0 2px 2px #fff3,0 3px 4px #000,0 30px 50px -8px #000,0 0 110px 10px #dcae4729}
+.plate{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;padding:38px clamp(28px,4vw,52px) 30px;text-align:center;border-radius:4px;color:#241603;text-shadow:0 1px #fff3c0b3;background:repeating-linear-gradient(90deg,#fff0 0 2px,#fff2 2px 3px,#6b430a12 3px 5px),linear-gradient(115deg,#c08a2b,#f7dd8c 22%,#dcae47 42%,#fbe8a4 60%,#cf9c38 80%,#e9c567);box-shadow:inset 1px 1px 1px #fff8dc,inset -1px -2px 2px #6b430a,0 2px 5px #000}
+.plate::before{content:"";position:absolute;inset:9px;border:1px solid #6b430a80;box-shadow:0 1px #fff3c099,inset 0 1px #fff3c099;pointer-events:none}
+.plate>i{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(var(--slot),#0000 43%,#3d2606 43% 57%,#0000 57%),radial-gradient(circle at 35% 30%,#fff6d2,#c8932f 55%,#6b430a);box-shadow:0 1px 2px #3d2606,0 0 0 1px #6b430a80}
+.plate>i:nth-of-type(1){--slot:35deg;left:15px;top:15px}
+.plate>i:nth-of-type(2){--slot:80deg;right:15px;top:15px}
+.plate>i:nth-of-type(3){--slot:-20deg;left:15px;bottom:15px}
+.plate>i:nth-of-type(4){--slot:50deg;right:15px;bottom:15px}
+.plate h3{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.375rem)}
+.plate address{font-weight:500;text-wrap:balance}
+.plate a{color:inherit;font-weight:700}
+.plate :focus-visible{outline-color:var(--ink)}
+.phone{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:auto;font-size:1.375rem;text-decoration:none}
+.phone:hover{text-decoration:underline;text-underline-offset:.25em}
+.phone svg{width:26px;height:26px;fill:currentColor}
+.plate .find span{text-decoration-color:#6b430a}
+.plate .seek,.plate .pin ellipse{stroke:#3d2606}
+.plate .pin path{fill:#3d2606}
+address{font-style:normal;max-width:38ch}
+
+footer{padding:52px 0;background:linear-gradient(#0a0a0a,#0a0a0a99),url(assets/satin-black.webp) center/cover}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px}
+footer img{width:150px}
+.social{display:flex;gap:24px;margin-left:auto}
+
+@media(max-width:760px){
+  /* Like an app: a slim logo bar on top, and the menu within thumb reach at the bottom. --bars is the height of both. */
+  :root{--top:44px;--hang:22px;--wave:520px;--safe:env(safe-area-inset-bottom,0px);--bars:calc(var(--top) + 60px + var(--safe))}
+  body{padding-bottom:calc(60px + var(--safe))}
+  .top{justify-content:center;padding-bottom:0}
+  .top-logo{margin:0}
+  .top-logo img{width:66px}
+  .top svg{display:block}
+  .top nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;gap:0;height:calc(60px + var(--safe));padding:0 6px var(--safe);border-top:1px solid #dcae4773;border-radius:20px 20px 0 0;background:linear-gradient(#1d1810,var(--ink));box-shadow:0 -10px 30px #000a}
+  .top nav a{display:grid;place-content:center;justify-items:center;gap:3px;padding:0;font-size:.8125rem;line-height:1.15;color:#d8ccb0;-webkit-tap-highlight-color:transparent}
+  .top nav a:nth-child(3){grid-column:4}
+  .top nav svg{transition:transform .5s var(--spring)}
+  .top nav a[aria-current]{font-weight:700}
+  .top nav a[aria-current] svg{color:var(--gold);transform:translateY(-2px) scale(1.12)}
+  #book{position:fixed;left:50%;bottom:calc(5px + var(--safe));display:grid;place-content:center;justify-items:center;gap:1px;width:60px;height:60px;margin-left:-30px;padding:0;border-radius:50%;font-size:.8125rem;line-height:1.1;box-shadow:0 0 0 4px var(--ink),0 0 20px 5px #dcae4759}
+  .services{--head:var(--bars);grid-template:auto auto auto minmax(0,1fr)/1fr;--menu:clamp(13px,(100svh - var(--head) - 270px)/29,18px)}
+  .services .tabs{grid-area:3/1;justify-self:start;margin-top:10px}
+  .page-mark{display:none}
+  .hero{--x:78%;--y:90%;min-height:calc(100svh - var(--bars) + var(--top))}
+  .hero::before{background:linear-gradient(#0000 88%,var(--ink)),radial-gradient(closest-side,#0a0a0af0 45%,#0a0a0a00) center/190vw 105% no-repeat}
+  .bridal{min-height:calc(100svh - var(--bars));padding-top:17px}
+  .bridal h2{font-size:clamp(1.375rem,3.4svh,2rem)}
+  .bridal .lead{margin-top:2px;font-size:.9375rem;line-height:1.3}
+  .bridal .magnet{grid-area:auto;justify-self:start;margin-top:10px}
+  .bridal .btn{padding:9px 26px 10px;font-size:1rem}
+  .mala{height:clamp(92px,15.5svh,178px);margin-top:4px}
+  .parade{min-height:112px}
+  .parade img{height:clamp(88px,15svh,170px)}
+  .steps{grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:4px}
+  .steps li{padding:0;font-size:.9375rem;line-height:1.28}
+  .steps h3{margin-bottom:1px;font-size:1.1875rem}
+  .lights{--near:4deg;--far:-34deg}
+  .lights i{top:6px;scale:.8}
+  .lights i+i{--near:-4deg;--far:34deg}
+  .mirrors{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .mirrors a{font-size:1.125rem}
+  .mirrors li:last-child{grid-column:1/-1;width:calc(50% - 8px);margin-inline:auto}
+  .gallery .tabs button{padding:0 9px;font-size:1rem}
+  .pieces{grid-template-columns:1fr 1fr;gap:30px 20px}
+  .piece{--strip:8px;border-radius:20px;padding:2px}
+  .piece::after{border-radius:13px}
+  .screen{border-radius:18px 18px 0 0}
+  .piece-bar{min-height:62px;padding:2px 9px 8px 17px;border-radius:0 0 18px 18px;gap:4px;font-size:1rem}
+  .piece-bar a{width:36px}
+  .play::before{width:60px;height:60px}
+  .playing{grid-column:1/-1}
+  .glass{border-width:5px}
+  .brand-row{--w:176px;--h:100px;--d:22px;margin-top:26px;animation-duration:30s}
+  .brand-row li{padding:0 20px 24px}
+  .plaque span{padding:10px 14px;font-size:1.625rem}
+  .branch-grid{grid-template-columns:1fr}
+  .social{margin-left:0}
+}
+/* Only phones are too narrow for the list and picture side by side */
+@media(max-width:560px){
+  /* No room for a second column: the mirror hangs small beside the heading */
+  .services{position:relative;min-height:540px;--menu:clamp(13px,(100svh - var(--head) - 216px)/25.5,18px);padding-block:20px 10px}
+  .services .lead{max-width:15ch;line-height:1.3}
+  .services .tabs button{height:42px}
+  .services .pill{height:42px}
+  .services .panel:not([hidden]){grid-template:minmax(0,1fr)/1fr;margin-block:10px 8px;perspective:none}
+  .services .glass{position:absolute;right:28px;top:22px;width:66px;height:78px;border-width:3px}
+  .services .book{padding:8px 12px 11px 8px}
+  .services .book>.under,.services .leaf{inset:8px 12px 11px 8px}
+  .page{padding:1em 20px 1.2em 30px;line-height:1.25}
+  .page .prices li{padding:.17em 0}
+  .page .prices{margin-bottom:.35em}
+  .page::before{inset:.5em .5em .5em 1.2em}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .brand-row{flex-wrap:wrap;justify-content:center;width:auto}
+  .plaque{transform:rotateX(-13deg) rotateY(-24deg)}
+}
