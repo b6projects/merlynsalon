@@ -23,5 +23,5 @@ export default defineConfig({
   plugins: [react(), prerender],
   server: { port: 5178, strictPort: true },
   // cssMinify is off because Vite's CSS minifier drops font-variant-numeric after a font shorthand, which changes the price digits.
-  build: { cssMinify: false, rollupOptions: { input: ['index.html', 'work.html'] } },
+  build: { cssMinify: false, rollupOptions: { input: ['index.html', 'work.html', '404.html'] } },
 });

@@ -1,0 +1,12 @@
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# These names change with every build, so they never go stale.
+/assets/main-*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/style-*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
