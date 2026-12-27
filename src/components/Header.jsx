@@ -52,7 +52,7 @@ export default function Header({ home }) {
         <a className="top-logo" href={home ? '#main' : '/'}><img src="/assets/wordmark.webp" width="464" height="246" alt={home ? 'Merlyn, back to top' : 'Merlyn, home'} /></a>
         <nav aria-label="Main">
           {links.map(({ section, label, icon }) => (
-            <a key={section} href={section === 'work' ? '/work.html' : `${page}#${section}`}
+            <a key={section} href={section === 'work' ? '/work' : `${page}#${section}`}
               aria-current={home ? (current === section || undefined) : section === 'work' ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{label}
             </a>

@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="hero-light" aria-hidden="true" />
       <Crest />
       <div className="hero-text">
-        <h1><span className="since">Since 2013</span> <span>Hair, Skin and Bridal care</span> <span className="love">To your family, From our love</span></h1>
+        <h1><span className="since">Since 2013</span> <span>Family salon in Adambakkam, Chennai</span> <span>Hair, Skin and Bridal care</span> <span className="love">To your family, From our love</span></h1>
         <div className="hero-actions">
           <Magnet className="btn" href={wa(booking)}>Book your appointments</Magnet>
         </div>

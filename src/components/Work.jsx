@@ -13,7 +13,7 @@ export default function Work() {
       <p className="lead">Click on the section to see more</p>
       <ul className="mirrors">
         {mirrors.map(m => (
-          <li key={m.type}><a href={'/work.html?type=' + m.type}><span className="glass"><img src={m.src} width="560" height="747" loading="lazy" alt={m.alt} /></span>{m.label}</a></li>
+          <li key={m.type}><a href={'/work?type=' + m.type}><span className="glass"><img src={m.src} width="560" height="747" loading="lazy" alt={m.alt} /></span>{m.label}</a></li>
         ))}
       </ul>
       <a className="insta" href={instagram} target="_blank" rel="noopener">

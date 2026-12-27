@@ -130,7 +130,7 @@ export const gallery = [
     ],
   },
   {
-    id: 'smoothing', label: 'Smoothing', title: 'Smoothing and botox',
+    id: 'smoothing', label: 'Smoothing', title: 'Hair smoothening and botox',
     book: 'Book hair smoothing or botox', message: 'Hi Merlyn, I’d like to book hair smoothing or botox.',
     reels: [
       { id: 'DT-btFkkYG0', title: 'Copacabana botox', play: true },
