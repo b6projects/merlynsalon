@@ -135,6 +135,7 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .page .prices li::after{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted #a16d1b99}
 .page .prices span:last-child{order:2;color:#6b430a}
 .page .link{align-self:center;color:var(--ink)}
+.bridal .link{color:inherit;text-decoration-color:currentColor}
 .page-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:.15em}
 .page-note{margin-top:auto;font-size:.9em;text-align:center;text-wrap:balance;color:#6b430a}
 .page-mark{align-self:center;margin-top:auto;width:4.6em;filter:brightness(.62) saturate(1.2)}
@@ -247,6 +248,39 @@ h1{font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);line-height:1.3;color:var(-
 .piece-bar a:hover{color:var(--shine)}
 .piece-bar svg{width:26px;height:26px}
 
+/* Bridal page: every arch is equally wide and stands on the same line as its neighbours */
+.brides{--gap:clamp(28px,4.5vw,60px);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(44px,6vw,76px) var(--gap);margin:clamp(36px,5vw,60px) 0}
+.brides li{width:calc((100% - 2*var(--gap))/3)}
+.arch{position:relative}
+.arch img{width:100%}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y;transition:opacity .4s}
+.arch canvas.live{opacity:1}
+.arch canvas:active{cursor:grabbing}
+/* A shimmer in the shape of the arch until its picture arrives */
+.arch.waiting::before{content:'';position:absolute;inset:.6%;border-radius:50% 50% 0 0/35% 35% 0 0;background:linear-gradient(100deg,#0000 35%,#fef0b873 50%,#0000 65%) 120% 0/250% 100% no-repeat,#2a2114;box-shadow:inset 0 0 0 2px var(--line);animation:shimmer 1.5s linear infinite}
+@keyframes shimmer{to{background-position:-20% 0}}
+.bridal-page figcaption{margin-top:12px;font:400 1.0625rem/1.3 Marcellus,serif;text-align:center;text-wrap:balance;color:var(--pale)}
+.bridal-page h1 img{display:inline-block;width:auto;height:1.5em;margin:-.3em 0 -.2em .3em;vertical-align:middle}
+.pick,.slide,.stage,.quote{display:none}
+.brides-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 32px}
+
+/* Roses and jasmine from the home page's mala, tied to two corners. The image comes from bridal-3d/spray.py. */
+.btn-floral{position:relative;white-space:nowrap;padding:17px 40px 18px;box-shadow:inset 0 0 0 4px #0000,inset 0 0 0 5px #8a5a1066}
+.btn-floral::before,.btn-floral::after,.invite::after{content:'';position:absolute;width:98px;height:68px;background:url(/assets/spray.webp) 0 0/100% 100%;pointer-events:none;transition:transform .7s var(--spring)}
+.btn-floral::before{left:-22px;top:-22px}
+.btn-floral::after{right:-22px;bottom:-22px;transform:rotate(180deg)}
+.pull .btn-floral::before{transform:rotate(-7deg) scale(1.08)}
+.pull .btn-floral::after{transform:rotate(173deg) scale(1.08)}
+/* An invitation card in the shape of the arch */
+.invite{position:relative;display:grid;justify-items:center;width:212px;padding:30px 18px 26px;border-radius:106px 106px 6px 6px;background:radial-gradient(circle at 50% 20%,#fffaf0,#f7e8c4);color:#4a2f0c;text-align:center;text-decoration:none;line-height:1.25;box-shadow:inset 0 0 0 6px #fdf4dd,inset 0 0 0 7px #b07a22,inset 0 0 0 10px #fdf4dd,inset 0 0 0 11px #b07a2280,0 10px 30px #0008;transition:transform .5s var(--spring)}
+.invite svg{width:50px}
+.invite small{margin-top:12px;font-size:.9375rem}
+.invite strong{max-width:9em;font:400 1.375rem/1.15 Marcellus,serif}
+.invite i{font-style:normal}
+.invite span{margin-top:8px;font-weight:700;color:#7a4a0a;text-decoration:underline;text-underline-offset:.25em}
+.invite::after{right:-22px;bottom:-20px;transform:rotate(180deg)}
+.invite:hover{transform:translateY(-4px) rotate(-1deg)}
+
 /* Brands: logos keep their own colours; multiply drops their white grounds into the pale gold */
 .brands{padding-block:clamp(56px,7vw,88px);color:var(--ink);background:linear-gradient(100deg,#fff6d6f5,#fbe8a4eb 60%,#f0d17ed9),url(/assets/satin-gold.webp) center/cover}
 .brands h2{color:inherit}
@@ -310,7 +344,77 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px}
 footer img{width:150px}
 .social{display:flex;gap:24px;margin-left:auto}
 
+/* Laptop: 25% list, two by two and scrolling sideways; 50% the chosen portrait; 25% its description and what to do next. --tall keeps it all inside one screen. */
+@media(min-width:1000px){
+  .bridal-page{--pad:max(32px,50vw - 720px);--side:calc((100vw - 2*var(--pad) - 80px)/4);--tall:clamp(480px,100svh - var(--top) - var(--hang) - 34px,min(var(--side)*2.8,940px));display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-inline:var(--pad)}
+  .brides-intro{grid-area:1/1}
+  .bridal-page h1{font-size:clamp(1.625rem,2.2vw,2.25rem);line-height:44px}
+  .bridal-page .lead{margin-top:4px;font-size:.9375rem;line-height:1.35}
+  .brides{grid-area:2/1;display:grid;--row:calc((var(--side)/2 - 22px)*1.417 + 12px);max-height:calc(2*var(--row) + 62px);grid:repeat(2,minmax(0,var(--row)))/auto-flow calc(50% - 6px);place-content:start;align-items:stretch;gap:12px;contain:size;contain-intrinsic-size:0;margin:0;padding:14px 0 4px;overflow:auto hidden;scroll-snap-type:x mandatory}
+  /* The scroll bar is a gold stem, and the part that slides is a rose from bridal-3d/spray.py. Firefox can only colour its bar. */
+  .brides::-webkit-scrollbar{height:32px}
+  .brides::-webkit-scrollbar-track{background:linear-gradient(90deg,#0000,var(--gold) 12% 88%,#0000) center/100% 2px no-repeat}
+  .brides::-webkit-scrollbar-thumb{min-width:64px;background:url(/assets/rose.webp) center/56px 28px no-repeat}
+  .brides::-webkit-scrollbar-thumb:is(:hover,:active){background-size:64px 32px}
+  @supports not selector(::-webkit-scrollbar){.brides{scrollbar-width:thin;scrollbar-color:#b3202f #dcae4740}}
+  .brides li{width:auto;container-type:size;scroll-snap-align:start}
+  .bridal-page figure{position:relative;display:flex;flex-direction:column;align-items:center;height:100%}
+  .brides figure{padding:7px 7px 5px}
+  .bridal-page .arch{aspect-ratio:12/17}
+  .brides .arch{width:min(100cqw - 14px,(100cqh - 12px)*12/17)}
+  .bridal-page .arch img{height:100%}
+  .brides canvas{display:none}
+  .pick{display:block;position:absolute;inset:0;border:0;border-radius:12px;background:none;cursor:pointer}
+  .pick:hover{box-shadow:inset 0 0 0 1px var(--line)}
+  .pick[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+  .pick:focus-visible{outline-offset:-5px}
+  .slide{grid-area:1/1;place-self:start end;display:flex;gap:6px;margin-top:6px}
+  .slide button{width:32px;height:32px;padding:0;font-size:.875rem;border:1px solid var(--gold);border-radius:50%;background:none;color:var(--pale);line-height:1;cursor:pointer}
+  .slide button:hover{background:var(--gold);color:var(--ink)}
+  .stage{grid-area:1/2/3;display:block;height:var(--tall)}
+  .stage .arch{height:100%}
+  .bridal-page figcaption{display:none}
+  .brides-next{grid-area:1/3/3;flex-flow:column;align-items:flex-start;gap:20px}
+  .quote{display:block;margin-bottom:36px;font:400 clamp(1.25rem,1.75vw,1.75rem)/1.3 Marcellus,serif;text-wrap:balance;color:var(--pale)}
+}
+@media(min-width:1000px) and (max-width:1150px){
+  .bridal-page h1{font-size:1.375rem}
+  .bridal-page h1 img{margin-left:.15em}
+  .slide button{width:28px;height:28px}
+  .btn-floral{padding-inline:28px;font-size:1.0625rem}
+  .btn-floral::before,.btn-floral::after{width:80px;height:55px}
+}
+/* Tablets and phones: the booking button and the invitation share one row */
+@media(max-width:999px){
+  .brides-next{flex-wrap:nowrap;gap:24px}
+  .btn-floral{padding:12px 20px 13px;font-size:1rem;white-space:normal;text-align:center}
+  .btn-floral::before,.btn-floral::after{width:62px;height:43px}
+  .btn-floral::before{left:-15px;top:-17px}
+  .btn-floral::after{right:-15px;bottom:-17px}
+  .invite{flex:none;width:130px;padding:18px 10px 15px;border-radius:65px 65px 5px 5px;box-shadow:inset 0 0 0 4px #fdf4dd,inset 0 0 0 5px #b07a22,0 8px 22px #0008}
+  .invite svg{width:30px}
+  .invite small{margin-top:6px;font-size:.8125rem}
+  .invite strong{font-size:1rem}
+  .invite span{margin-top:4px;font-size:.875rem}
+  .invite::after{width:58px;height:40px;right:-14px;bottom:-13px}
+}
 @media(max-width:760px){
+  /* The portraits ride a wheel, see effects/wheel.js. --at is how far one is from the middle: 0 there, 1 for its neighbour. */
+  .brides{--w:min(84vw,420px);position:relative;flex-wrap:nowrap;justify-content:flex-start;gap:10px;margin:0 -20px 20px;padding:10px calc(50vw - var(--w)/2) 0;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .brides::after{content:'';position:absolute;left:var(--end,0);width:1px;height:1px}
+  .brides li{--off:max(var(--at,0),-1*var(--at,0));position:relative;flex:none;width:var(--w);scroll-snap-align:center}
+  .brides li:not(:first-child){--at:1}
+  .brides .arch{transform:translateY(calc(var(--off)*var(--off)*24px)) rotate(calc(var(--at,0)*9deg)) scale(calc(1 - var(--off)*.06))}
+  .bridal-page .lead{margin-top:6px}
+  /* The invitation is one line here: "Follow us", then the logo. The rest stays for screen readers. */
+  .invite{display:flex;align-items:center;gap:9px;width:auto;padding:9px 16px;border-radius:8px}
+  .invite svg{order:1;width:27px}
+  .invite strong{font-size:1.125rem;white-space:nowrap}
+  .invite :is(small,span){display:none}
+  .invite i{position:absolute;left:0;width:1px;overflow:hidden;clip-path:inset(50%)}
+  .invite::after{width:52px;height:36px;bottom:-17px}
+  .brides canvas{touch-action:manipulation}
+  .brides figcaption{width:calc(100vw - 32px);min-height:2.6em;margin:12px 0 0 calc((var(--w) - 100vw + 32px)/2);font-size:1rem;opacity:calc(1 - var(--off)*2.5)}
   /* Like an app: a slim logo bar on top, and the menu within thumb reach at the bottom. --bars is the height of both. */
   :root{--top:44px;--hang:22px;--wave:520px;--safe:env(safe-area-inset-bottom,0px);--bars:calc(var(--top) + 60px + var(--safe))}
   body{padding-bottom:calc(60px + var(--safe))}

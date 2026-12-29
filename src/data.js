@@ -156,6 +156,31 @@ export const gallery = [
   },
 ];
 
+// The bridal page's portraits, in gallery order. view: where the arch sits on the photo, for the 3D version.
+export const brides = [
+  { id: 3, title: 'Pink saree, green blouse and layered gold necklaces', alt: 'Bridal look: pink silk saree, green embroidered blouse, layered gold necklaces, stone bangles and jasmine', view: { W: 500, H: 667, CX: 248, CY: 300, zoom: 1.028 } },
+  { id: 7, title: 'Pink saree and veil with a gold headpiece and necklaces', alt: 'Bridal look: pink silk saree, sheer pink veil with a gold border, gold headpiece, long gold necklaces and bangles', view: { W: 580, H: 667, CX: 280, CY: 304, zoom: 1.086 } },
+  { id: 6, title: 'Pink saree, green blouse, gold necklaces and long jasmine', alt: 'Bridal look: pink silk saree, green embroidered blouse, layered gold necklaces, stone bangles and long strings of jasmine', view: { W: 500, H: 667, CX: 250, CY: 290, zoom: 1.043, crown: true } },
+  { id: 4, title: 'Pink saree, purple blouse and gold temple jewellery', alt: 'Bridal look: pink silk saree, purple and gold blouse, gold headpiece, long gold necklaces and pink bangles', view: { W: 580, H: 640, CX: 255, CY: 285, zoom: 1.197 } },
+  { id: 5, title: 'Green and maroon saree with a stone necklace and waist belt', alt: 'Bridal look: green silk saree with maroon border and blouse, stone necklace and stone waist belt', view: { W: 500, H: 830, CX: 250, CY: 417, zoom: 1 } },
+  { id: 2, title: 'Blue saree with gold necklaces and a gold waist belt', alt: 'Bridal look: blue silk saree, gold headpiece, gold temple necklaces and gold waist belt', view: { W: 587, H: 640, CX: 295, CY: 285, zoom: 1.058, crown: true } },
+  { id: 8, title: 'Red saree with a pearl headpiece and pearl necklaces', alt: 'Bridal look: red silk saree, pearl and stone headpiece, pearl necklaces and jasmine', view: { W: 500, H: 882, CX: 250, CY: 394, zoom: 1.008 } },
+  { id: 14, title: 'Rose gold saree, pink beaded blouse and gold headpiece', alt: 'Bridal look: rose gold silk saree, pink blouse with gold beadwork and tassels, gold headpiece and stone earrings', view: { W: 500, H: 708, CX: 245, CY: 345, zoom: 1.04 } },
+  { id: 10, title: 'Coral lehenga with a white stone necklace and waist belt', alt: 'Bridal look: coral lehenga with gold embroidery, sheer coral dupatta, white stone necklace, waist belt and bangles', view: { W: 500, H: 785, CX: 250, CY: 335, zoom: 1.106 } },
+  { id: 11, title: 'Orange saree with gold temple necklaces and earrings', alt: 'Bridal look: orange silk saree, gold headpiece, gold temple choker, long gold necklaces and bell earrings', view: { W: 500, H: 667, CX: 292, CY: 291, zoom: 1.2 } },
+  { id: 15, title: 'Green and purple saree with gold necklaces and a waist belt', alt: 'Bridal look: green and purple silk saree, gold headpiece, layered gold necklaces, stone waist belt and gold bangles', view: { W: 500, H: 818, CX: 240, CY: 367, zoom: 1 } },
+  { id: 12, title: 'Red lace saree and veil with green stone bangles', alt: 'Bridal look: red lace saree and veil, silver headpiece, green stone necklaces, bangles and ring', view: { W: 500, H: 667, CX: 245, CY: 272, zoom: 1.113, crown: true } },
+  { id: 9, title: 'White and red saree, red blouse and gold necklaces', alt: 'Bridal look: white saree with red print, red embroidered blouse, gold headpiece, gold necklaces and red bangles', view: { W: 500, H: 667, CX: 235, CY: 272, zoom: 1.113, crown: true } },
+  { id: 16, title: 'Purple saree with white stone necklaces and bangles', alt: 'Bridal look: purple saree with silver embroidery, white stone necklaces, earrings and bangles', view: { W: 500, H: 741, CX: 250, CY: 354, zoom: 1.02 } },
+  { id: 13, title: 'Red lace saree and veil with a long white stone necklace', alt: 'Bridal look: red lace saree and veil, green stone choker, long white stone necklace and jasmine', view: { W: 500, H: 667, CX: 265, CY: 329, zoom: 1.137 } },
+  { id: 17, title: 'Red saree with a woven gold border', alt: 'Bridal look: red silk saree with a woven gold border, seen from the back, with long curled hair', view: { W: 500, H: 770, CX: 248, CY: 352, zoom: 1.01 } },
+  { id: 18, title: 'Blue and gold blouse, gold temple jewellery and jasmine', alt: 'Bridal look: blue silk blouse with gold embroidery, gold forehead ornament, temple earrings, jasmine and yellow bangles', view: { W: 500, H: 556, CX: 240, CY: 244, zoom: 1.19 } },
+  { id: 19, title: 'Yellow silk saree, pink blouse and white stone jewellery', alt: 'Bridal look: yellow silk saree, pink blouse with a gold border, white stone necklaces, waist belt and henna', view: { W: 500, H: 706, CX: 268, CY: 330, zoom: 1 } },
+  { id: 20, title: 'Blush satin gown with beadwork and a pendant necklace', alt: 'Bridal look: blush satin gown with white beadwork, pendant necklace and gold bracelets', view: { W: 500, H: 640, CX: 247, CY: 270, zoom: 1.14, crown: true } },
+  { id: 21, title: 'Magenta saree, gold blouse and gold temple jewellery', alt: 'Bridal look: magenta silk saree with a gold border, gold blouse, gold headpiece, three gold temple necklaces and a waist belt', view: { W: 500, H: 760, CX: 244, CY: 368, zoom: .95 } },
+  { id: 22, title: 'Blue and lilac silk saree, gold temple jewellery and a stone waist belt', alt: 'Bridal look: blue and lilac silk saree, blue blouse with gold embroidery, gold headpiece, temple necklace, waist belt and henna', view: { W: 500, H: 821, CX: 228, CY: 392, zoom: .95 } },
+];
+
 export const brands = [
   [
     { name: 'L\'Oréal Professionnel Paris', logo: '/assets/brands/loreal.webp' },

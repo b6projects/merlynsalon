@@ -9,6 +9,8 @@ const links = [
   { section: 'branches', label: 'Branches', icon: <><path d="M12 21c4.5-4.8 7-8.2 7-11.3A7 7 0 0 0 5 9.7C5 12.8 7.5 16.2 12 21z" /><circle cx="12" cy="9.7" r="2.5" /></> },
 ];
 
+const pages = ['bridal', 'work'];   // these open their own page, the others a section of the home page
+
 // Three layers of hair. Scrolling down draws them to the right; they trail the scroll a little and settle softly.
 function Waves() {
   const ref = useRef(null);
@@ -30,7 +32,8 @@ function Waves() {
   return <div className="waves" aria-hidden="true" ref={ref}><i /><i /><i /></div>;
 }
 
-export default function Header({ home }) {
+export default function Header({ page }) {
+  const home = page === 'home';
   const [current, setCurrent] = useState(null);
   const book = useBookMenu();
   // On the home page, mark the section that is on screen.
@@ -43,7 +46,7 @@ export default function Header({ home }) {
     links.forEach(l => spy.observe(document.getElementById(l.section)));
     return () => spy.disconnect();
   }, [home]);
-  const page = home ? '' : '/';
+  const top = home ? '' : '/';
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -52,8 +55,8 @@ export default function Header({ home }) {
         <a className="top-logo" href={home ? '#main' : '/'}><img src="/assets/wordmark.webp" width="464" height="246" alt={home ? 'Merlyn, back to top' : 'Merlyn, home'} /></a>
         <nav aria-label="Main">
           {links.map(({ section, label, icon }) => (
-            <a key={section} href={section === 'work' ? '/work' : `${page}#${section}`}
-              aria-current={home ? (current === section || undefined) : section === 'work' ? 'page' : undefined}>
+            <a key={section} href={pages.includes(section) ? '/' + section : `${top}#${section}`}
+              aria-current={home ? (current === section || undefined) : section === page ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{label}
             </a>
           ))}

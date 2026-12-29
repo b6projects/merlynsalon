@@ -5,7 +5,7 @@ import { still } from '../effects/still.js';
 export default function Magnet({ className, href, children }) {
   const ref = useRef(null);
   useEffect(() => {
-    const field = ref.current, btn = field.firstElementChild, label = btn.firstElementChild, area = field.closest('section');
+    const field = ref.current, btn = field.firstElementChild, label = btn.firstElementChild, area = field.closest('section,main');
     const lean = (x, y) => {
       btn.style.transform = `translate(${x * .35}px,${y * .35}px)`;
       label.style.transform = `translate(${x * .12}px,${y * .12}px)`;
