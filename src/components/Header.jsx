@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { still } from '../effects/still.js';
-import useBookMenu from './useBookMenu.jsx';
+import useBookMenu, { useMenu } from './useBookMenu.jsx';
 
 const links = [
   { section: 'services', label: 'Services', icon: <><circle cx="6" cy="6" r="2.8" /><circle cx="6" cy="18" r="2.8" /><path d="M8.3 7.7 20 17M8.3 16.3 20 7" /></> },
@@ -9,7 +9,8 @@ const links = [
   { section: 'branches', label: 'Branches', icon: <><path d="M12 21c4.5-4.8 7-8.2 7-11.3A7 7 0 0 0 5 9.7C5 12.8 7.5 16.2 12 21z" /><circle cx="12" cy="9.7" r="2.5" /></> },
 ];
 
-const pages = ['bridal', 'work'];   // these open their own page, the others a section of the home page
+const pages = ['bridal'];   // opens its own page, the others a section of the home page
+const work = [{ label: 'Gallery', href: '/work', page: 'work' }, { label: 'Before & After', href: '/before-after', page: 'beforeafter' }];   // the pages under Our work
 
 // Three layers of hair. Scrolling down draws them to the right; they trail the scroll a little and settle softly.
 function Waves() {
@@ -36,6 +37,10 @@ export default function Header({ page }) {
   const home = page === 'home';
   const [current, setCurrent] = useState(null);
   const book = useBookMenu();
+  const inWork = work.some(w => w.page === page);
+  const more = useMenu('work-more', { 'aria-current': inWork || current === 'work' || undefined },
+    <><svg viewBox="0 0 24 24" aria-hidden="true">{links[2].icon}</svg>Our work</>,
+    work.map(({ page: p, ...w }) => ({ ...w, 'aria-current': p === page ? 'page' : undefined })));
   // On the home page, mark the section that is on screen.
   useEffect(() => {
     if (!home) return;
@@ -54,7 +59,7 @@ export default function Header({ page }) {
         <Waves />
         <a className="top-logo" href={home ? '#main' : '/'}><img src="/assets/wordmark.webp" width="464" height="246" alt={home ? 'Merlyn, back to top' : 'Merlyn, home'} /></a>
         <nav aria-label="Main">
-          {links.map(({ section, label, icon }) => (
+          {links.map(({ section, label, icon }) => section === 'work' ? <span key={section} className="sub">{more.button}</span> : (
             <a key={section} href={pages.includes(section) ? '/' + section : `${top}#${section}`}
               aria-current={home ? (current === section || undefined) : section === page ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{label}
@@ -64,6 +69,7 @@ export default function Header({ page }) {
         {book.button}
       </header>
       {book.menu}
+      {more.menu}
     </>
   );
 }

@@ -33,6 +33,10 @@ function Piece({ reel }) {
   );
 }
 
+export const InstaSymbol = () => (
+  <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><symbol id="insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" /></symbol></svg>
+);
+
 export default function Gallery() {
   const [active, setActive] = useState(gallery[0].id);
   // The gallery keeps its open tab in the address, so mirrors on the home page can link to it.
@@ -46,13 +50,14 @@ export default function Gallery() {
   };
   return (
     <main id="main" className="gallery">
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><symbol id="insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" /></symbol></svg>
-      <h1>Our work in Adambakkam</h1>
+      <InstaSymbol />
+      <h1>Gallery</h1>
       <Tabs label="Type of work" tabs={gallery} active={active} onChoose={choose} />
       {gallery.map(g => (
         <div key={g.id} className="panel" role="tabpanel" id={'panel-' + g.id} aria-labelledby={'tab-' + g.id} hidden={g.id !== active}>
           <h2>{g.title}</h2>
           <ul className="pieces">{g.reels.map(r => <Piece key={r.id} reel={r} />)}</ul>
+          {g.id === 'smoothing' && <p className="more"><a className="link" href="/before-after">See smoothing before and after</a></p>}
           <a className="btn" href={wa(g.message)} target="_blank" rel="noopener">{g.book}</a>
         </div>
       ))}

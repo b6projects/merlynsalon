@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { services, wa } from '../data.js';
 import { still } from '../effects/still.js';
 import { tilt } from '../effects/tilt.js';
+import Magnet from './Magnet.jsx';
 import Tabs from './Tabs.jsx';
 
 const place = id => services.findIndex(s => s.id === id);
@@ -19,9 +20,11 @@ function Page({ service, go, under }) {
       <ul className="prices">
         {service.prices.map(([name, price]) => <li key={name}><span>{name}</span><span>{price}</span></li>)}
       </ul>
-      <a className="link" href={wa(service.message)} target="_blank" rel="noopener">{service.book}</a>
       <img className="page-mark" src="/assets/wordmark.webp" width="464" height="246" alt="" />
-      <p className="page-note">Prices exclude GST and may vary based on hair length and products</p>
+      <div className="page-foot">
+        <p className="page-note">Prices vary based on hair length and products<br />GST additional</p>
+        <Magnet className="book-card" href={wa(service.message)}><img className="rose" src="/assets/rose-gold.webp" width="198" height="338" alt="" />Book appointment</Magnet>
+      </div>
     </div>
   );
 }
@@ -54,6 +57,7 @@ export default function Services() {
   const [active, setActive] = useState(services[0].id);
   const [turn, setTurn] = useState(null); // { from, to, on, key } while a page is in the air
   const section = useRef(null), touch = useRef(null);
+  const [menu, setMenu] = useState(false); // phones show the photo or the menu, one at a time
   const choose = id => {
     if (id === active) return;
     setActive(id);
@@ -72,9 +76,11 @@ export default function Services() {
     if (next) go(next.id, x < 0 ? '.page-next' : '.page-prev');
   };
   return (
-    <section className="services" id="services" ref={section}>
+    <section className={menu ? 'services show-menu' : 'services'} id="services" ref={section}>
       <h2>Services</h2>
       <p className="lead">A selection from the full menu.</p>
+      {/* Phones only. Over the photo it is a Menu card; once the menu is open it lies over the small photo and brings the photo back. */}
+      <button className="book-card swap" type="button" aria-label={menu ? 'Show the photo' : 'Show the menu'} onClick={() => setMenu(!menu)}>{menu ? '' : 'Menu'}</button>
       <Tabs label="Service type" tabs={services} active={active} onChoose={choose} />
       {services.map(s => (
         <div key={s.id} className="panel" role="tabpanel" id={'panel-' + s.id} aria-labelledby={'tab-' + s.id} hidden={s.id !== active}>

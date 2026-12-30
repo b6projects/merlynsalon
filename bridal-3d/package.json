@@ -1,0 +1,1 @@
+{"name":"bridal-3d","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"three":"^0.188.0"}}

@@ -23,7 +23,8 @@ export default function Crest() {
         <g className="tag" clipPath="url(#c-tag)"><image href="/assets/logo.webp" x="140" y="200" width="2140" height="1110"/></g>
       </svg>
       <svg className="stars" viewBox="140 200 2140 1110" aria-hidden="true">
-        <radialGradient id="star-glow"><stop stopColor="#fff3c4" stopOpacity=".9"/><stop offset=".35" stopColor="#ffdf8a" stopOpacity=".35"/><stop offset="1" stopColor="#ffdf8a" stopOpacity="0"/></radialGradient>
+        <radialGradient id="star-glow"><stop stopColor="#fff6d2" stopOpacity=".9"/><stop offset=".35" stopColor="#f7dc8c" stopOpacity=".35"/><stop offset="1" stopColor="#f7dc8c" stopOpacity="0"/></radialGradient>
+        <radialGradient id="star-core"><stop offset=".15" stopColor="#fff"/><stop offset=".45" stopColor="#fff0bd"/><stop offset="1" stopColor="#e9c56a"/></radialGradient>
         {stars.map(([x, y, size, delay]) => (
           <g key={x} transform={`translate(${x} ${y}) scale(${size})`}>
             <g className="star" style={{ animationDelay: `${delay}s` }}><circle r="70" fill="url(#star-glow)"/><path d="M0-84C5-16 16-5 84 0C16 5 5 16 0 84C-5 16-16 5-84 0C-16-5-5-16 0-84Z"/></g>

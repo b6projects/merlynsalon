@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { brides, instagram, wa } from '../data.js';
+import { brides, wa } from '../data.js';
 import { rollWheel } from '../effects/wheel.js';
 import Magnet from './Magnet.jsx';
+import Invite from './Invite.jsx';
 
 function Portrait({ bride, children }) {
   const canvas = useRef(null), img = useRef(null), [ready, setReady] = useState(false);
@@ -50,18 +51,9 @@ export default function Brides() {
       </div>
       <div className="stage"><Portrait key={shown.id} bride={shown} /></div>
       <div className="brides-next">
-        <p className="quote" aria-live="polite">“{shown.title}”</p>
         <Magnet className="btn btn-floral" href={wa('Hi Merlyn, I’d like to book bridal makeup.')}>Book bridal makeup</Magnet>
-        <a className="invite" href={instagram} target="_blank" rel="noopener">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <radialGradient id="insta-glow" cx=".28" cy="1.05" r="1.15"><stop stopColor="#fd5" /><stop offset=".22" stopColor="#fd5" /><stop offset=".48" stopColor="#ff543e" /><stop offset=".78" stopColor="#c837ab" /><stop offset="1" stopColor="#5b51d8" /></radialGradient>
-            <rect width="48" height="48" rx="12" fill="url(#insta-glow)" />
-            <g fill="none" stroke="#fff" strokeWidth="3.2"><rect x="9.5" y="9.5" width="29" height="29" rx="8.5" /><circle cx="24" cy="24" r="6.9" /></g><circle cx="32.3" cy="15.7" r="2" fill="#fff" />
-          </svg>
-          <small>You’re invited</small>
-          <strong>Follow us<i> on Instagram</i></strong>
-          <span>Click here</span>
-        </a>
+        <Invite />
+        <p className="quote" aria-live="polite">“{shown.title}”</p>
       </div>
     </main>
   );

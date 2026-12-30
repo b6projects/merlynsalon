@@ -11,8 +11,8 @@ export default function Bridal() {
   return (
     <section className="bridal" id="bridal">
       <div className="wrap">
-        <h2>From the first trial to the wedding day</h2>
-        <p className="lead">We do your makeup, hair, saree draping and mehendi. Book the full set, or only the parts you need. <a className="link" href="/bridal">See our brides</a></p>
+        <h2>Bridal makeup with Merlyn, from first trial to wedding day</h2>
+        <p className="lead">We do your makeup, hair, saree draping and mehendi. Book the full set or only the parts you need. <a className="link" href="/bridal">See our brides</a></p>
         <canvas className="mala" aria-hidden="true" ref={mala} />
         <ol className="steps">
           <li><h3>Hairdo trial</h3><p>Try up to three hairdos and pick the one that suits your saree and jewellery.</p></li>

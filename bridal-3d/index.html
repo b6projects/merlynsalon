@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merlyn bridal 3D preview</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;place-items:end center;background:linear-gradient(100deg,#f6dc8f,#e9c263 55%,#dcae47)}
+#stage{position:relative;width:min(100vw,80svh);aspect-ratio:4/5}
+#stage canvas{position:absolute;inset:0;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#stage:not([data-ready])::after{content:"Preparing the bride…";position:absolute;inset:0;display:grid;place-items:center;font:1.25rem Georgia,serif;color:#0a0a0a}
+</style>
+</head>
+<body>
+<div id="stage" role="img" aria-label="3D figure of a bride in a peacock blue and violet silk saree with gold temple jewellery"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
